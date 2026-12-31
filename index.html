@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0a7a7a">
+<meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -586,7 +586,118 @@
     .filters-row.primary > * { min-height:46px; font-size:15px !important; width:100%; }
     #filter-pais { order:1; } #filter-ciudad { order:2; } #near-btn { order:3; } #filters-toggle { order:4; } .cerca-aviso { order:5; grid-column:1/-1; min-height:0 !important; }
   }
+
+  /* ══ De noche (31-12-2026): la foto manda, un sitio cada vez. Gana a lo anterior por ir al final. ══ */
+  :root { color-scheme:dark; --fondo:#000; --papel:#161616; --tinta:#fff; --suave:#b8b8b8; --linea:#343434; --acento:#fff; --sobre-acento:#000; --estrella:#ffcc4d; --radio:16px;
+    --letra:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif; --titular:var(--letra); --nav:0px; --arriba:env(safe-area-inset-top,0px); }
+  body, button, select, input, textarea { font-family:var(--letra) !important; }
+  body, body.en-hoy, body.en-panel { background:#000; color:#fff; }
+  .ic { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+  header { background:#000; border:0; height:calc(60px + var(--arriba)); padding-top:var(--arriba); }
+  body.en-hoy header { position:fixed; left:0; right:0; background:none; pointer-events:none; } body.en-hoy header button { pointer-events:auto; }
+  .logo-emblem, .logo-tagline { display:none !important; }
+  .logo-name { font-family:var(--letra); font-size:18px; font-weight:600; letter-spacing:-.2px; text-transform:none; }
+  #total-count { background:none; border:0; color:var(--suave); font-size:14px; padding:0; }
+  .view-nav { gap:22px; } .view-btn { border:0; background:none !important; padding:8px 0; font-size:15px; font-weight:500; letter-spacing:0; color:#d0d0d0; border-radius:0; }
+  .view-btn:hover { color:#fff; } .view-btn.active { color:#fff; box-shadow:0 2px 0 #fff; }
+
+  /* Inicio */
+  #hoy-fondo { display:none; position:fixed; inset:0; background:#000; } body.en-hoy #hoy-fondo { display:block; }
+  #hoy-fondo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:aparece .5s ease; }
+  #hoy-fondo::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.12) 22%,rgba(0,0,0,.6) 50%,rgba(0,0,0,.94) 82%); }
+  @keyframes aparece { from { opacity:0; } }
+  #hoy { position:relative; z-index:1; max-width:none; margin:0; padding:0; }
+  #hoy.h-inicio { min-height:calc(100vh - var(--nav)); min-height:calc(100dvh - var(--nav)); display:flex; flex-direction:column; justify-content:flex-end; padding:calc(76px + var(--arriba)) 20px 22px; }
+  .h-inicio > * { max-width:560px; width:100%; }
+  #hoy h1 { font-size:42px; line-height:1.03; font-weight:600; letter-spacing:-.03em; }
+  #hoy .hoy-sub { margin:10px 0 18px; font-size:17px; }
+  #hoy .h-cerca { display:flex; align-items:center; justify-content:center; gap:9px; min-height:58px; margin:20px 0 0; border:0; border-radius:999px; background:#fff; color:#000; font-size:18px !important; font-weight:600 !important; cursor:pointer; }
+  .h-donde { display:flex; align-items:center; gap:7px; margin:18px 0 12px; font-size:16px; color:#dcdcdc; white-space:nowrap; }
+  #hoy .h-donde select { field-sizing:content; width:auto; max-width:200px; min-width:0; min-height:44px; padding:0 20px 0 0; border:0; background-color:transparent; background-position:right 2px center; color:#fff; font-size:16px !important; font-weight:600 !important; text-decoration:underline; text-underline-offset:5px; text-overflow:ellipsis; }
+  select option, select optgroup { background:#161616; color:#fff; }
+  .hoy-antojos { display:flex; flex-wrap:wrap; gap:8px; }
+  #hoy .hoy-antojo { min-height:44px; padding:0 16px; border-radius:999px; border:1px solid rgba(255,255,255,.36); background:rgba(18,18,18,.66); color:#fff; font-size:16px !important; font-weight:500 !important; text-align:center; }
+  #hoy .hoy-antojo:active { background:#fff; color:#000; } .hoy-con { gap:8px; }
+  .hoy-atras { align-self:flex-start; width:auto !important; color:#fff; min-height:44px; font-size:16px !important; font-weight:500 !important; }
+  .hoy-ciudad { min-height:56px; margin:18px 0 0; background:#1b1b1b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23fff'/%3E%3C/svg%3E") no-repeat right 18px center; }
+  #hoy .hoy-todos { color:#fff; font-size:16px !important; font-weight:500 !important; margin-top:8px; }
+  .h-pie { position:absolute; top:calc(17px + var(--arriba)); right:20px; width:auto !important; max-width:56vw !important; min-height:28px; padding:0; background:none; border:0; color:#e4e4e4; font-size:13px !important; text-align:right; cursor:pointer; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; z-index:101; }
+  .recuerda { background:rgba(18,18,18,.88); border-color:rgba(255,255,255,.24); margin-bottom:24px; }
+
+  /* Un sitio por pantalla */
+  #hoy.h-lista { position:fixed; inset:0 0 var(--nav) 0; }
+  .h-barra { position:absolute; z-index:3; top:calc(46px + var(--arriba)); left:20px; right:20px; display:flex; justify-content:space-between; align-items:center; gap:14px; color:#fff; font-size:16px; }
+  #hoy .h-barra button { background:none; border:0; color:#fff; min-height:44px; padding:0; font-size:17px !important; font-weight:600 !important; cursor:pointer; text-align:left; } .h-barra span { flex:none; font-variant-numeric:tabular-nums; }
+  .h-pases { height:100%; overflow-y:auto; scroll-snap-type:y mandatory; list-style:none; overscroll-behavior:contain; outline:none; scrollbar-width:none; } .h-pases::-webkit-scrollbar { display:none; }
+  .h-pase { position:relative; height:100%; scroll-snap-align:start; scroll-snap-stop:always; overflow:hidden; background:#101010; }
+  .h-foto { position:absolute; inset:0; } .h-foto img { width:100%; height:100%; object-fit:cover; animation:aparece .35s ease; }
+  .h-foto::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,0) 24%,rgba(0,0,0,.05) 42%,rgba(0,0,0,.72) 68%,rgba(0,0,0,.94)); }
+  .h-texto { position:absolute; left:20px; right:20px; bottom:20px; max-width:560px; }
+  .h-texto h2 { font-size:clamp(32px,10vw,44px); line-height:1.02; font-weight:600; letter-spacing:-.03em; text-wrap:balance; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; padding-bottom:3px; }
+  .h-texto p { margin-top:9px; font-size:17px; line-height:1.4; color:#ededed; } .h-texto .h-cred { margin-top:14px; font-size:12.5px; color:#a9a9a9; min-height:18px; display:flex; justify-content:space-between; gap:12px; }
+  .h-acciones { display:flex; gap:10px; margin-top:18px; } .h-acciones .b-fuerte, .h-acciones .b-suave { flex:1; margin:0; padding:0 8px; }
+  .h-fin .h-texto { bottom:auto; top:34%; }
+  .b-fuerte, .b-suave { border-radius:999px; } .b-dictar { display:flex; align-items:center; justify-content:center; gap:8px; } .b-suave { background:rgba(18,18,18,.66); border-color:rgba(255,255,255,.4); }
+  .corazon { flex:none; width:50px; height:50px; padding:0; display:flex; align-items:center; justify-content:center; border-radius:50%; border:1px solid rgba(255,255,255,.4); background:rgba(18,18,18,.66); color:#fff; cursor:pointer; }
+  .corazon.fav .ic { fill:#fff; } .card-cover .corazon { position:absolute; top:10px; right:10px; z-index:10; width:44px; height:44px; border:0; background:rgba(0,0,0,.5); }
+
+  /* Todos y Favoritos */
+  .filters { background:#000; border-bottom:1px solid #262626; }
+  .search-wrap input, select, .rating-filter, .rating-filter input[type=number], .hoja textarea, .res-datos select, .res-datos input { background-color:#1b1b1b; border-color:var(--linea); color:#fff; }
+  .search-wrap input:focus, select:focus { background-color:#222; border-color:#8a8a8a; } ::placeholder { color:#9c9c9c; opacity:1; }
+  .search-wrap::before { content:''; width:16px; height:16px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8b8b8' stroke-width='2.200' stroke-linecap='round'%3E%3Ccircle cx='10.500' cy='10.500' r='6.500'/%3E%3Cpath d='M15.500 15.500L21 21'/%3E%3C/svg%3E") center/contain no-repeat; }
+  .near-btn.big, .near-btn.big:hover { background:#fff; border-color:#fff; color:#000; font-weight:600; } .near-btn.big.active { background:#000; border-color:#fff; color:#fff; }
+  .filters-toggle { background:#1b1b1b; border-color:var(--linea); color:#fff; } .filters-toggle.active { background:#fff; color:#000; }
+  .filters-row.adv { border-top-color:#333; } .rating-filter label { color:var(--suave); font-size:14px; } .rating-filter input[type=range] { accent-color:#fff; }
+  .clear-btn, .clear-btn:hover { background:none; border-color:#8a8a8a; color:#fff; font-size:15px; min-height:44px; }
+  .cerca-aviso { background:#2b2412; color:#ffe7ad; }
+  .card, .card:hover { background:none; box-shadow:none; border-radius:0; transform:none; } .card-cover { height:230px; border-radius:16px !important; background:#1b1b1b; }
+  .card-cover-placeholder { background:#1b1b1b !important; } .cph-emoji, .coverhide { display:none; }
+  .card-cover-overlay { background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.18) 56%,transparent); }
+  .card-cover-name { padding:14px 16px; font-size:21px; font-weight:600; letter-spacing:-.015em; line-height:1.12; text-shadow:none; } .card-cover-location { font-size:14px; opacity:1; color:#e0e0e0; margin-top:4px; letter-spacing:0; }
+  .guide-badges { right:auto; left:12px; top:12px; align-items:flex-start; } .gbadge { box-shadow:none; }
+  .card-body { padding:10px 4px 14px; } .card-datos { font-size:15px; color:#dcdcdc; line-height:1.4; } .card-body .card-nota { margin-top:4px; font-size:15px; line-height:1.4; color:var(--suave); }
+  .empty { color:var(--suave); } .ibadge, .modal-ibadge, .modal-ibadge:hover { background:#2d2440; color:#dccdff; box-shadow:none; }
+
+  /* Ficha */
+  .overlay { background:rgba(0,0,0,.8); } .modal { background:#0d0d0d; color:#fff; box-shadow:none; max-width:620px; }
+  .modal-photos, .modal-photos img { height:320px; } .modal-no-photo { height:96px; background:#161616; opacity:1; font-size:0; }
+  .modal-close { width:44px; height:44px; background:rgba(0,0,0,.6); font-size:17px; margin:12px 12px -56px auto !important; top:12px; }
+  .modal-info { padding:22px 20px 34px; } .modal-name { font-size:36px; line-height:1.04; font-weight:600; letter-spacing:-.03em; overflow-wrap:anywhere; } .modal-sub { color:var(--suave); font-size:16px; margin:8px 0 18px; line-height:1.4; }
+  .ficha-acciones { margin:0 0 20px; } .ficha-acciones .corazon { flex:none; } .ficha-google { font-size:17px; margin-bottom:16px; } .ficha-google b { font-size:26px; font-weight:600; letter-spacing:-.02em; }
+  .modal-gbadge { box-shadow:none; } .ficha-texto { font-size:17px; line-height:1.5; color:#e8e8e8; margin-bottom:16px; } .ficha-dir { font-size:16px; line-height:1.45; color:var(--suave); margin-bottom:8px; }
+  .ficha-enlaces { display:flex; flex-wrap:wrap; gap:0 24px; } .ficha-enlaces a { color:#fff; font-size:16px; font-weight:600; min-height:44px; line-height:44px; text-decoration:underline; text-underline-offset:6px; }
+
+  /* Hojas, panel y lo privado */
+  .hoja { background:rgba(0,0,0,.66); } .estrellas button { color:#565656; } .aviso { background:#fff; color:#000; }
+  .pan-pista i { border-radius:0 4px 4px 0; } .pan-fila:hover i { filter:none; background:#cfcfcf; } .hoja h2, #panel h1, .pan-bloque h2 { font-weight:600; letter-spacing:-.02em; }
+  .reserva-card, .v-day, .v-day.pendiente, .mc-wrap, .agenda-setup, .mc-cell, .mc-cell.libre { background:#161616; box-shadow:none; color:#e8e8e8; border-color:#343434; }
+  .reserva-date, .v-date { border-color:#343434; } .reserva-date .day, .v-dnum, .v-plan, .agenda-setup strong, .v-nota b { color:#fff; } .reserva-meta, .reserva-date .mon, .v-city, .v-nota, .v-meta, .v-dow, .v-sub, .v-legend span, .mc-title, .mc-num, .v-plan.muted { color:var(--suave) !important; }
+  .reserva-link, .reserva-link:hover { background:none; color:#fff; border-color:#6a6a6a; } .reserva-platform { background:#2a2a2a; color:#fff; } .agenda-section-title, .v-group-title { color:#fff; }
+  .chef-fab { background:#fff; color:#000; box-shadow:none; } .chef-panel, .chef-model, .chef-foot { background:#161616; border-color:#343434; color:#fff; } .chef-head { background:#000; } .chef-body { background:#0d0d0d; } .chef-msg.bot, .chef-chip { background:#1f1f1f; border-color:#343434; color:#fff; } .chef-msg.me, .chef-foot button, .chef-setup .savek { background:#fff; color:#000; } .chef-msg .rec, .chef-setup a, .chef-setup { color:#fff; } .chef-setup input, .chef-foot input { background:#1f1f1f; color:#fff; border-color:#343434; }
+  #hoy button:focus-visible, #panel button:focus-visible, .hoja button:focus-visible, .modal button:focus-visible, .modal a:focus-visible, .card:focus-visible, .view-btn:focus-visible, .bn:focus-visible, .h-pases:focus-visible { outline:3px solid #ffcc4d; outline-offset:2px; }
+
+  @media (max-width:680px){
+    :root { --nav:calc(64px + env(safe-area-inset-bottom,0px)); }
+    header { height:calc(52px + var(--arriba)) !important; padding:var(--arriba) 20px 0 !important; z-index:61; } body.en-hoy header { z-index:100; }
+    .filters { top:calc(52px + var(--arriba)); padding:4px 16px 12px; } .grid { padding:14px 16px 4px; gap:10px; }
+    .bottomnav { background:#000; border:0; box-shadow:none; height:var(--nav); padding:6px 4px env(safe-area-inset-bottom,0px); }
+    .bottomnav .bn { justify-content:center; gap:4px; color:#a3a3a3; font-size:13px; font-weight:500; } .bottomnav .bn.active { color:#fff; } .bn .ic { width:23px; height:23px; }
+    #adv-filters.adv { background:#161616; z-index:70; box-shadow:none; } #adv-filters.adv::before { background:#5a5a5a; } body.sheet-open .sheet-backdrop { z-index:55; background:rgba(0,0,0,.66); } body.sheet-open .chef-fab { display:none; }
+    .overlay { padding:0; background:#000; } .modal { background:#000; max-width:none; height:100%; max-height:none; border-radius:0; }
+    .modal-close { top:calc(12px + var(--arriba)); }
+    #panel { padding-top:14px; }
+  }
+  @media (min-width:681px){
+    #hoy.h-inicio, .h-pases .h-texto { left:0; } #hoy.h-inicio { padding:90px 48px 48px; } .h-texto { left:48px !important; bottom:44px; } .h-barra { left:48px; right:48px; top:64px; } .h-pie { top:auto; bottom:22px; right:48px; }
+    #hoy h1 { font-size:64px; } .h-texto h2 { font-size:60px; } header { padding-left:48px; padding-right:48px; } .filters, .grid { padding-left:48px; padding-right:48px; } #near-btn, .filters-toggle { min-height:42px; }
+  }
+  @media (max-height:700px){ #hoy h1 { font-size:34px; } #hoy .hoy-antojo { min-height:40px; padding:0 13px; font-size:15px !important; } }
+  @media (max-height:500px){ #hoy h1 { font-size:30px; } .h-texto { bottom:12px !important; } .h-texto h2 { font-size:28px; -webkit-line-clamp:1; } .h-texto p { margin-top:5px; font-size:15px; } .h-acciones { margin-top:10px; } .h-texto .h-cred { margin-top:6px; } }
+  @media (prefers-reduced-motion:reduce){ #hoy-fondo img, .h-foto img { animation:none; } }
 </style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <style id="hide-resv">#vbtn-agenda,.bn-reservas{display:none !important}</style></head>
 <body>
 
@@ -612,15 +723,16 @@
   <div style="display:flex;align-items:center;gap:8px">
     <div class="view-nav">
       <button class="view-btn active" id="vbtn-hoy" onclick="setView('hoy')">Inicio</button>
-      <button class="view-btn" id="vbtn-grid" onclick="setView('grid')">Ver todos</button>
-      <button class="view-btn" id="vbtn-favoritos" onclick="setView('favoritos')">❤️ Mis Favoritos</button>
+      <button class="view-btn" id="vbtn-grid" onclick="setView('grid')">Todos</button>
+      <button class="view-btn" id="vbtn-favoritos" onclick="setView('favoritos')">Favoritos</button>
       <button class="view-btn" id="vbtn-panel" onclick="setView('panel')">Mi panel</button>
-      <button class="view-btn" id="vbtn-agenda" onclick="setView('agenda')">📅 Mis Reservas</button>
+      <button class="view-btn" id="vbtn-agenda" onclick="setView('agenda')">Mis reservas</button>
     </div>
     <span id="total-count"></span>
   </div>
 </header>
 
+<div id="hoy-fondo" aria-hidden="true"></div>
 <main id="hoy"></main>
 <main id="panel" style="display:none"></main>
 <div class="filters" style="display:none">
@@ -629,10 +741,10 @@
     <input type="search" id="search" placeholder="Nombre, ciudad, cocina, precio, categoría...">
   </div>
   <div class="filters-row primary">
-    <button class="near-btn big" id="near-btn" onclick="toggleNearMe()">📍 Cerca de mí</button>
-    <select id="filter-pais"><option value="">🌍 País</option></select>
-    <select id="filter-ciudad" aria-label="Ciudad"><option value="">🏙️ Ciudad</option></select>
-    <button class="filters-toggle" id="filters-toggle" onclick="toggleAdvFilters()">⚙️ Filtros</button>
+    <button class="near-btn big" id="near-btn" onclick="toggleNearMe()">Cerca de mí</button>
+    <select id="filter-pais"><option value="">País</option></select>
+    <select id="filter-ciudad" aria-label="Ciudad"><option value="">Ciudad</option></select>
+    <button class="filters-toggle" id="filters-toggle" onclick="toggleAdvFilters()">Filtros</button>
   </div>
   <div class="filters-row adv" id="adv-filters" style="display:none">
     <select id="filter-zona"      style="display:none"><option value=""></option></select>
@@ -668,8 +780,8 @@
     </select>
     <select id="filter-ccaa"><option value="">Comunidad Autónoma</option></select>
     <select id="filter-influencer">
-      <option value="">🌙 Favoritos de los influencers</option>
-      <option value="Alberto de Luna">🌙 Alberto de Luna</option>
+      <option value="">Favoritos de los influencers</option>
+      <option value="Alberto de Luna">Alberto de Luna</option>
     </select>
     <button class="clear-btn" id="clear-btn" onclick="clearFilters()">✕ Limpiar</button>
   </div>
@@ -681,17 +793,17 @@
 
 <div class="sheet-backdrop" onclick="toggleAdvFilters()"></div>
 <nav class="bottomnav">
-  <button id="bn-hoy" class="bn active" onclick="setView('hoy')"><span class="bn-ic">🍽️</span>Inicio</button>
-  <button id="bn-grid" class="bn" onclick="setView('grid')"><span class="bn-ic">📖</span>Ver todos</button>
-  <button id="bn-fav" class="bn" onclick="setView('favoritos')"><span class="bn-ic">❤️</span>Favoritos</button>
-  <button id="bn-panel" class="bn" onclick="setView('panel')"><span class="bn-ic">📊</span>Mi panel</button>
-  <button id="bn-agenda" class="bn bn-reservas" onclick="setView('agenda')"><span class="bn-ic">📅</span>Reservas</button>
+  <button id="bn-hoy" class="bn active" onclick="setView('hoy')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7a2.500 2.500 0 0 0 5 0V3M9.500 12.500V21M17.500 3C15.800 4.500 15 7 15 9.500c0 2 1 3 2.500 3V21"/></svg>Inicio</button>
+  <button id="bn-grid" class="bn" onclick="setView('grid')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Todos</button>
+  <button id="bn-fav" class="bn" onclick="setView('favoritos')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10A4.300 4.300 0 0 1 12 7.300 4.300 4.300 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg>Favoritos</button>
+  <button id="bn-panel" class="bn" onclick="setView('panel')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg>Mi panel</button>
+  <button id="bn-agenda" class="bn bn-reservas" onclick="setView('agenda')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4"/></svg>Reservas</button>
 </nav>
 
-<button class="chef-fab" id="chef-fab" onclick="toggleChef()" title="Chef conserje" aria-label="Chef conserje">🧑‍🍳</button>
+<button class="chef-fab" id="chef-fab" onclick="toggleChef()" title="Chef conserje" aria-label="Chef conserje"><svg class="ic" style="width:26px;height:26px" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10v-6.200a4 4 0 0 0 1-7.700 4 4 0 0 0-3.300.500 3.500 3.500 0 0 0-5.400 0A4 4 0 0 0 6 6.100a4 4 0 0 0 1 7.700zM7 17h10"/></svg></button>
 <div class="chef-panel" id="chef-panel">
   <div class="chef-head">
-    <span class="ch-ic">🧑‍🍳</span>
+    <span class="ch-ic"><svg class="ic" style="width:26px;height:26px" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20h10v-6.200a4 4 0 0 0 1-7.700 4 4 0 0 0-3.300.500 3.500 3.500 0 0 0-5.400 0A4 4 0 0 0 6 6.100a4 4 0 0 0 1 7.700zM7 17h10"/></svg></span>
     <div><div class="ch-t">Chef Beluga</div><div class="ch-s">Tu conserje gastronómico</div></div>
     <button class="ch-x" onclick="toggleChef()">✕</button>
   </div>
@@ -714,14 +826,14 @@
 <div class="aviso" id="aviso" role="status"></div>
 <div class="overlay" id="overlay">
   <div class="modal" id="modal">
-    <button class="modal-close" id="modal-close">✕</button>
+    <button class="modal-close" id="modal-close" aria-label="Cerrar">✕</button>
     <div id="modal-content"></div>
   </div>
 </div>
 
 <script>
 let DATA = [];
-let RESERVAS = []; let RESV_ENC = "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";
+let RESERVAS = []; let RESV_ENC = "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";
 // Placeholder de portada cuando no hay foto: emoji de cocina + degradado estable por nombre.
 function coverEmoji(r){
   const s = ((r.subcategoria||'')+' '+(r.cocina_std||'')+' '+(r.categoria_std||'')+' '+(r.especialidad||'')).toLowerCase();
@@ -769,21 +881,21 @@ function syncBottomNav(){
 }
 function apagaCerca(){
   nearMe = false; const b = document.getElementById('near-btn');
-  if (b) { b.classList.remove('active'); b.textContent = '📍 Cerca de mí'; }
+  if (b) { b.classList.remove('active'); b.textContent = 'Cerca de mí'; }
   document.getElementById('cerca-aviso')?.remove();
 }
 function toggleNearMe() {
   const btn = document.getElementById('near-btn');
   if (nearMe) { apagaCerca(); render(); return; }
   document.getElementById('cerca-aviso')?.remove();
-  btn.textContent = '📍 Buscándote…';
+  btn.textContent = 'Buscándote…';
   hoyDonde().then(p => {
     userLoc = p; nearMe = true;
     // Un país o una ciudad elegidos antes mandaban sobre la cercanía: se quitan.
     if (state.pais || state.ciudad) { state.pais = state.ciudad = state.ccaa = state.zona = state.barrio_sub = ''; document.getElementById('filter-pais').value = ''; llenaCiudades(); updateZonaFilter(); repopulate('filter-ccaa', []); document.getElementById('filter-ccaa').disabled = true; }
-    btn.classList.add('active'); btn.textContent = '📍 Cerca de mí ✓'; updateClearBtn(); render(); window.scrollTo(0,0);
+    btn.classList.add('active'); btn.textContent = 'Cerca de mí ✓'; updateClearBtn(); render(); window.scrollTo(0,0);
   }).catch(e => {
-    btn.textContent = '📍 Cerca de mí';
+    btn.textContent = 'Cerca de mí';
     const p = document.createElement('p'); p.id = 'cerca-aviso'; p.className = 'cerca-aviso'; p.textContent = textoSinSitio(e);
     document.querySelector('.filters-row.primary').appendChild(p);
   });
@@ -895,7 +1007,7 @@ function setView(v) {
   window.scrollTo(0, 0);
   // "Inicio" vuelve de verdad: apaga el modo "Cerca de mí"
   if (v === 'grid' && typeof nearMe !== 'undefined' && nearMe) {
-    nearMe = false; document.getElementById('cerca-aviso')?.remove(); const nb = document.getElementById('near-btn'); if (nb){ nb.classList.remove('active'); nb.textContent = '📍 Cerca de mí'; }
+    nearMe = false; document.getElementById('cerca-aviso')?.remove(); const nb = document.getElementById('near-btn'); if (nb){ nb.classList.remove('active'); nb.textContent = 'Cerca de mí'; }
     const bnn = document.getElementById('bn-near'); if (bnn) bnn.classList.remove('active');
   }
   ['hoy','grid','favoritos','agenda','viaje','panel'].forEach(id => {
@@ -998,37 +1110,7 @@ function renderAgenda() {
   `;
 }
 /* ── VIAJE JAPÓN (Calendario de cenas) ──────────────────────── */
-const PLAN_VIAJE = [
-  { fecha:'2026-08-06', leg:'✈️ Llegada (días 6-7)', ciudad:'Vuelo a Tokio', icon:'✈️',
-    cena:{ plan:'En vuelo', estado:'libre', nota:'Día de vuelo.' } },
-  { fecha:'2026-08-07', leg:'✈️ Llegada (días 6-7)', ciudad:'Narita / Tokio', icon:'🍱',
-    cena:{ plan:'Kikuya (opcional, cerca aeropuerto)', estado:'libre', nota:'Nihon-ryōri Kikuya (菊屋) cerca de Narita · cierra 21:00.' } },
-  { fecha:'2026-08-08', leg:'🏙️ Sapporo · base (días 8-10)', ciudad:'Sapporo · llegada + Museo Cerveza', icon:'🥩' },
-  { fecha:'2026-08-09', leg:'🏙️ Sapporo · base (días 8-10)', ciudad:'Sapporo · excursión Noboribetsu / Lago Tōya', icon:'🍣',
-    cena:{ plan:'Sushi / marisco barato — a elegir', estado:'libre',
-      nota:'Probar las piezas típicas de Hokkaido <b>sin reserva</b>: kaiten <b>Nemuro Hanamaru</b> o <b>Toriton</b> (uni, ikura, hotate, botan ebi…), o <b>Mercado Nijō</b> (kaisendon, a 7 min del hotel). Lo elegís sobre la marcha.' } },
-  { fecha:'2026-08-10', leg:'🏙️ Sapporo · base (días 8-10)', ciudad:'Sapporo · excursión Shakotan / Otaru', icon:'🍣' },
-  { fecha:'2026-08-11', leg:'🚗 Ruta este (días 11-18)', ciudad:'Takikawa', icon:'🍶',
-    cena:{ plan:'Hasegawa', estado:'libre', nota:'Reserva por teléfono. Oferta gastronómica limitada.' } },
-  { fecha:'2026-08-12', leg:'🚗 Ruta este (días 11-18)', ciudad:'Asahikawa', icon:'🍜',
-    cena:{ plan:'Sushi Konishi · o ramen shoyu', estado:'libre', nota:'<b>Konishi Sushi</b> (30-40€) o Sushi Minato · o el famoso <b>ramen shoyu</b> de Asahikawa. Tu segunda dosis de sushi.' } },
-  { fecha:'2026-08-13', leg:'🚗 Ruta este (días 11-18)', ciudad:'Sōunkyō Onsen', icon:'🍱',
-    cena:{ plan:'Kaiseki en el ryokan', estado:'incluida', nota:'Cena kaiseki <b>incluida</b> en el alojamiento (Chōyōtei).' } },
-  { fecha:'2026-08-14', leg:'🚗 Ruta este (días 11-18)', ciudad:'Akan Onsen', icon:'🍱',
-    cena:{ plan:'Buffet en el hotel', estado:'incluida', nota:'Cena buffet <b>incluida</b> (New Akan Hotel).' } },
-  { fecha:'2026-08-15', leg:'🚗 Ruta este (días 11-18)', ciudad:'Kawayu Onsen', icon:'🍽️',
-    cena:{ plan:'Sin cena reservada', estado:'libre', nota:'Oferta muy limitada · izakaya local sobre la marcha.' } },
-  { fecha:'2026-08-16', leg:'🚗 Ruta este (días 11-18)', ciudad:'Shiretoko · Utoro', icon:'🍤',
-    cena:{ plan:'Woot Burger o kaisendon', estado:'libre', nota:'Puerto pesquero: marisco/kaisendon fresquísimo.' } },
-  { fecha:'2026-08-17', leg:'🚗 Ruta este (días 11-18)', ciudad:'Shiretoko · Utoro', icon:'🦀',
-    cena:{ plan:'Namishibuki (波飛沫)', estado:'libre', nota:'Izakaya de marisco de puerto (ya apuntado en el itinerario).' } },
-  { fecha:'2026-08-18', leg:'🚗 Ruta este (días 11-18)', ciudad:'Shiretoko · Utoro', icon:'🦀',
-    cena:{ plan:'Marisco / kaisendon de puerto', estado:'libre', nota:'A elegir sobre la marcha.' } },
-  { fecha:'2026-08-19', leg:'🗼 Tokio (días 19-27)', ciudad:'Tokio · Shinjuku', icon:'🗼',
-    cena:{ plan:'Variado', estado:'libre', nota:'Aquí variáis: sushi, katsu, mil cosas — y algún día top.' } },
-  { fecha:'2026-08-22', leg:'🗼 Tokio (días 19-27)', ciudad:'Tokio · Shinjuku', icon:'🍶',
-    cena:{ plan:'Cena con colegas de Albert', estado:'libre', nota:'Apuntado en el itinerario.' } },
-];
+const PLAN_VIAJE = [];
 
 // Mini-calendario visual del mes (agosto 2026)
 function renderMiniCal() {
@@ -1166,7 +1248,7 @@ async function bootstrap(){
   const grid=document.getElementById('grid');
   if(grid) grid.innerHTML='<div class="empty"><div>🍴</div>Cargando restaurantes…</div>';
   try{
-    const r=await fetch('data.json?v=21',{cache:'no-cache'});
+    const r=await fetch('data.json?v=22',{cache:'no-cache'});
     DATA = await r.json();
     init();
   }catch(e){
@@ -1254,7 +1336,7 @@ function llenaCiudades(){
   DATA.forEach(r => { if (r.ciudad && r.pais && (!state.pais || r.pais === state.pais)) { const p = g[r.pais] ||= {}; p[r.ciudad] = (p[r.ciudad]||0) + 1; } });
   const ops = p => Object.keys(g[p]).sort((a,b) => a.localeCompare(b,'es')).map(x => `<option value="${esc(x)}" data-pais="${esc(p)}">${esc(x)} (${g[p][x]})</option>`).join('');
   const ps = Object.keys(g).sort((a,b) => (b==='España')-(a==='España') || a.localeCompare(b,'es'));
-  sel.innerHTML = '<option value="">🏙️ Ciudad</option>' + (state.pais ? ops(state.pais) : ps.map(p => `<optgroup label="${esc(p)}">${ops(p)}</optgroup>`).join(''));
+  sel.innerHTML = '<option value="">Ciudad</option>' + (state.pais ? ops(state.pais) : ps.map(p => `<optgroup label="${esc(p)}">${ops(p)}</optgroup>`).join(''));
 }
 function populate(id, items) {
   const sel = document.getElementById(id);
@@ -1406,14 +1488,14 @@ function stars(rating) {
 
 function influencerBadgesCard(r) {
   if (!r.influencer_picks?.length) return '';
-  return r.influencer_picks.map(p => `<span class="ibadge">🌙 ${p.influencer}</span>`).join('');
+  return r.influencer_picks.map(p => `<span class="ibadge">${p.influencer}</span>`).join('');
 }
 
 function influencerBadgesModal(r) {
   if (!r.influencer_picks?.length) return '';
   const badges = r.influencer_picks.map(p => {
     const url = `https://instagram.com/${p.instagram}`;
-    return `<a href="${url}" target="_blank" class="modal-ibadge">🌙 ${p.influencer}${p.rating ? ' · ' + p.rating : ''}</a>`;
+    return `<a href="${url}" target="_blank" class="modal-ibadge">${p.influencer}${p.rating ? ' · ' + p.rating : ''}</a>`;
   }).join('');
   return `<div class="modal-guide-row">${badges}</div>`;
 }
@@ -1486,46 +1568,29 @@ function renderMore(){
   if (miraFotos) next.forEach((r,i) => { const caja = grid.children[renderCount + i]?.querySelector('.card-cover'); if (caja && r.google_place_id) { caja.__r = r; miraFotos.observe(caja); } });
   renderCount += next.length;
 }
-function cardHTML(r){
-    const foto = r.fotos_google?.[0]?.url;
-    const coverContent = foto
-      ? `<img src="${foto}" alt="${esc(r.nombre)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
-      : '';
-    const placeholder = `<div class="card-cover-placeholder" style="${foto ? 'display:none' : ''};background:${coverGradient(r)}"><span class="cph-emoji">${coverEmoji(r)}</span></div>`;
-
-    const didx = filtered.indexOf(r);
-    return `<div class="card" onclick="openModal(${didx})">
-      <div class="card-cover">
-        ${coverContent}
-        ${placeholder}
-        ${guideBadgesCard(r)}
-        ${influencerBadgesCard(r)}
-        <button class="heart-btn ${favoritos.has(r.nombre) ? 'fav' : ''}" onclick="toggleFavorito('${r.nombre.replace(/'/g,"\\'").replace(/`/g,'\\`')}',event)">${favoritos.has(r.nombre) ? '❤️' : '🤍'}</button>
-        <div class="card-cover-overlay"></div>
-        <div class="card-cover-name">
-          ${esc(r.nombre)}
-          <div class="card-cover-location">📍 ${r.barrio ? esc(r.barrio) + ', ' : ''}${esc(r.ciudad || '')}${r.pais ? ', ' + esc(r.pais) : ''}${nearMe && r.__dist != null && isFinite(r.__dist) ? ' · <b>' + fmtDist(r.__dist) + '</b>' : ''}</div>
-        </div>
-      </div>
-      <div class="card-body">
-        <div class="card-tags">
-          ${r.subcategoria ? `<span class="badge badge-sub">${esc(r.subcategoria)}${r.subtipo ? ' · ' + esc(r.subtipo) : ''}</span>` : ''}
-          ${r.cocina_std && (!r.subcategoria || r.cocina_std !== 'Japonés') ? `<span class="badge badge-cocina">${esc(r.cocina_std)}</span>` : ''}
-          ${!r.subcategoria && r.categoria_std ? `<span class="badge badge-cat">${esc(r.categoria_std)}</span>` : ''}
-          ${(r.precio_std || r.precio) ? `<span class="badge badge-precio">${esc(r.precio_std || r.precio)}</span>` : ''}
-        </div>
-        ${ratingBadges(r)}
-        ${r.nota_publica ? `<div class="card-note">📝 ${esc(r.nota_publica)}</div>` : ''}
-        <div class="card-links">
-          ${r.web       ? `<a href="${r.web}" target="_blank" class="link-btn" onclick="event.stopPropagation()">${t('web')}</a>` : ''}
-          ${r.instagram ? `<a href="${r.instagram}" target="_blank" class="link-btn ig" onclick="event.stopPropagation()">${t('ig')}</a>` : ''}
-          <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((r.nombre||'') + (r.direccion ? ' ' + r.direccion : (r.ciudad ? ' ' + r.ciudad : ''))  )}" target="_blank" class="link-btn map" onclick="event.stopPropagation()">${t('maps')}</a>
-          ${r.coordenadas ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(r.coordenadas)}" target="_blank" class="link-btn map" onclick="event.stopPropagation()">🧭 Cómo llegar</a>` : ''}
-        </div>
-      </div>
-    </div>`;
+const MICRO = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500a3 3 0 0 1 3 3V11a3 3 0 0 1-6 0V6.500a3 3 0 0 1 3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21"/></svg>';
+const CORAZON = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>';
+const PIN = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/></svg>';
+const corazon = r => `<button class="corazon${favoritos.has(r.nombre) ? ' fav' : ''}" data-n="${esc(r.nombre)}" aria-label="Guardar en favoritos" aria-pressed="${favoritos.has(r.nombre)}" onclick="alternaFav(event,this)">${CORAZON}</button>`;
+function alternaFav(e, b){
+  e.stopPropagation(); const n = b.dataset.n, si = !favoritos.has(n);
+  si ? favoritos.add(n) : favoritos.delete(n);
+  localStorage.setItem('cb_favoritos', JSON.stringify([...favoritos]));
+  document.querySelectorAll('.corazon').forEach(x => { if (x.dataset.n === n) { x.classList.toggle('fav', si); x.setAttribute('aria-pressed', si); } });
+  aviso(si ? 'En tus favoritos' : 'Fuera de tus favoritos');
+  if (view === 'favoritos') render();
 }
-
+const comaDist = d => d != null && isFinite(d) ? fmtDist(d).replace('.',',') : '';
+const notaGoogle = r => { const g = hoyNum(r.rating_google || r.rating); return g ? g.toFixed(1).replace('.',',') : ''; };
+const comoLlegar = r => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent((r.nombre||'') + ' ' + (r.direccion || r.ciudad || '')) + (r.google_place_id ? '&destination_place_id=' + r.google_place_id : '');
+function cardHTML(r){
+  const cerca = nearMe ? comaDist(r.__dist) : '', g = notaGoogle(r);
+  return `<div class="card" tabindex="0" role="button" onclick="openModal(${filtered.indexOf(r)})" onkeydown="if(event.key==='Enter'&&event.target===this)this.click()">
+      <div class="card-cover"><div class="card-cover-placeholder"></div>${guideBadgesCard(r)}${corazon(r)}<div class="card-cover-overlay"></div>
+        <div class="card-cover-name">${esc(r.nombre)}<div class="card-cover-location">${cerca ? 'A <b>' + cerca + '</b> · ' : ''}${esc([r.barrio, r.ciudad, r.pais].filter(Boolean).join(', '))}</div></div></div>
+      <div class="card-body"><p class="card-datos">${[r.subcategoria || r.cocina_std || r.categoria_std, r.precio_std || r.precio, g && g + ' en Google', String(r.tabelog||'').match(/^\d/) ? r.tabelog + ' en Tabelog' : ''].filter(Boolean).map(x => esc(x)).join(' · ')}</p>
+        ${r.nota_publica ? `<p class="card-nota">«${esc(r.nota_publica.trim().replace(/\.$/,''))}»</p>` : ''}${influencerBadgesCard(r)}</div></div>`;
+}
 
 function guideBadgesModal(r) {
   const parts = [];
@@ -1634,39 +1699,22 @@ function textoIdo(r){ const v = miVisita(r); return !v ? 'He ido' : v.nota ? '�
 function openModal(idx) {
   const r = filtered[idx]; fichaAbierta = r;
   const fotos = r.fotos_google || [];
-  document.getElementById('modal-content').innerHTML = `
-    ${fotos.length
-      ? `<div class="modal-photos">${fotos.map(f=>`<img src="${f.url}" alt="" loading="lazy" onerror="this.style.display='none'">`).join('')}</div>`
-      : `<div class="modal-no-photo">🍽️</div>`}
+  const g = notaGoogle(r), n = hoyResenas(r), tel = (r.telefono||'').trim(), tb = String(r.tabelog||'').match(/^\d/) ? r.tabelog : '', v = miVisita(r);
+  const enlace = (u, x) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${x}</a>` : '';
+  document.getElementById('modal-content').innerHTML = `<div class="modal-no-photo"></div>
     <div class="modal-info">
       <div class="modal-name">${esc(r.nombre)}</div>
-      <div class="modal-sub">📍 ${r.barrio ? esc(r.barrio) + ', ' : ''}${esc(r.ciudad || '')}${r.pais ? ', ' + esc(r.pais) : ''}</div>
-      <div class="ficha-acciones"><button class="b-fuerte" onclick="reservar()">Reservar</button><button class="b-suave" id="ficha-ido" onclick="heIdo(fichaAbierta)">${textoIdo(r)}</button></div>
-      ${r.descripcion ? `<div class="modal-description"><span>${t('desc')}</span>${esc(r.descripcion)}</div>` : ''}
-      ${guideBadgesModal(r)}
-      ${influencerBadgesModal(r)}
-      <div class="modal-chips">
-        ${r.categoria_std ? `<span class="modal-chip badge-cat">${esc(r.categoria_std)}</span>` : ''}
-        ${r.cocina_std    ? `<span class="modal-chip badge-cocina">${esc(r.cocina_std)}</span>` : ''}
-        ${r.precio        ? `<span class="modal-chip badge-precio">${esc(r.precio)}</span>` : ''}
-        ${r.lista         ? `<span class="modal-chip badge-lista">${esc(r.lista)}</span>` : ''}
-      </div>
-      <div class="modal-row">
-        ${r.rating ? `<div class="modal-field"><span>${t('ratingGoogle')}</span>${r.rating} ⭐ ${r.reviews ? '· ' + Number(r.reviews).toLocaleString() + ' ' + t('reviews') : ''}</div>` : ''}
-        ${r.mi_rating ? `<div class="modal-field"><span>${t('myRating')}</span>${'⭐'.repeat(parseInt(r.mi_rating))} (${r.mi_rating}/5)</div>` : ''}
-        ${r.barrio  ? `<div class="modal-field"><span>${t('neighborhood')}</span>${esc(r.barrio)}</div>` : ''}
-        ${r.ciudad  ? `<div class="modal-field"><span>${t('city')}</span>${esc(r.ciudad)}</div>` : ''}
-        ${r.comunidad_autonoma ? `<div class="modal-field"><span>${t('ccaa')}</span>${esc(r.comunidad_autonoma)}</div>` : ''}
-        ${r.pais    ? `<div class="modal-field"><span>${t('country')}</span>${esc(r.pais)}</div>` : ''}
-      </div>
-      ${r.nota_publica ? `<div style="background:#fbf6ea;border-left:3px solid #c9a23a;padding:10px 14px;border-radius:0 8px 8px 0;margin-bottom:14px;font-size:13px;color:#6a5326;line-height:1.6"><span style="display:block;font-size:10px;color:#b8973a;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px">${t('myReview')}</span>${esc(r.nota_publica)}</div>` : ''}
-      ${r.direccion ? `<div class="modal-address">🗺️ ${esc(r.direccion)}</div>` : ''}
-      <div class="modal-links">
-        ${r.web       ? `<a href="${r.web}" target="_blank" class="modal-link">${t('web')}</a>` : ''}
-        ${r.instagram ? `<a href="${r.instagram}" target="_blank" class="modal-link ig">${t('ig')}</a>` : ''}
-        ${r.direccion ? `<a href="https://maps.google.com/?q=${encodeURIComponent(r.direccion)}" target="_blank" class="modal-link">${t('maps')}</a>` : ''}
-      </div>
+      <div class="modal-sub">${[r.subcategoria || r.cocina_std || r.categoria_std, r.precio_std || r.precio, comaDist(r.__dist) && 'a ' + comaDist(r.__dist), [r.barrio, r.ciudad].filter(Boolean).join(', ')].filter(Boolean).map(x => esc(x)).join(' · ')}</div>
+      <div class="ficha-acciones"><button class="b-fuerte" onclick="reservar()">Reservar</button><button class="b-suave" id="ficha-ido" onclick="heIdo(fichaAbierta)">${textoIdo(r)}</button>${corazon(r)}</div>
+      ${g ? `<p class="ficha-google"><b>${g}</b> en Google${n ? ' con ' + n.toLocaleString('es-ES',{useGrouping:'always'}) + ' reseñas' : ''}${tb ? ' · <b>' + esc(tb) + '</b> en Tabelog' : ''}</p>` : ''}
+      ${guideBadgesModal(r)}${influencerBadgesModal(r)}
+      ${v?.texto ? `<p class="ficha-texto">Tu nota: ${esc(v.texto)}</p>` : ''}
+      ${r.nota_publica ? `<p class="ficha-texto">«${esc(r.nota_publica.trim())}»</p>` : ''}
+      ${r.descripcion ? `<p class="ficha-texto">${esc(r.descripcion)}</p>` : ''}
+      ${r.direccion ? `<p class="ficha-dir">${esc(r.direccion)}</p>` : ''}
+      <div class="ficha-enlaces">${enlace(comoLlegar(r),'Cómo llegar')}${tel ? `<a href="tel:${esc(tel.replace(/[^\d+]/g,''))}">Llamar</a>` : ''}${enlace(r.web,'Web')}${enlace(r.instagram,'Instagram')}${enlace('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((r.nombre||'') + ' ' + (r.direccion || r.ciudad || '')) + (r.google_place_id ? '&query_place_id=' + r.google_place_id : ''),'Maps')}</div>
     </div>`;
+  document.getElementById('modal').scrollTop = 0;
   document.getElementById('overlay').classList.add('open');
 }
 
@@ -1859,20 +1907,46 @@ const ANTOJOS = [
   ['Fusión',             deCocina('Fusión')],
   ['Internacional',      deCocina('Internacional','Americano')],
 ];
-const IGUAL = ANTOJOS.findIndex(a => a[0] === 'Me da igual');
+ANTOJOS.push(['Cerca de mí', r => true]);
+const IGUAL = ANTOJOS.findIndex(a => a[0] === 'Me da igual'), CERCA = ANTOJOS.length - 1;
+const CORTO = {'Tapas y raciones':'Tapas','Cocina española':'Española','Pescado y marisco':'Pescado','Carne y brasas':'Brasas','Mexicano y latino':'Mexicano','Café o brunch':'Café','Vinos y copas':'Copas'};
 let hoy = { antojo:null, ciudad:'', orden:[], pagina:0, ambito:'' };
 let datosListos, avisaDatos; datosListos = new Promise(ok => avisaDatos = ok);
 
 function hoyPregunta(){
   const el = document.getElementById('hoy');
   hoy = { antojo:null, ciudad:hoy.ciudad, orden:[], pagina:0, ambito:'' };
-  const n = hoyHay(), boton = i => n && !n[i] ? '' : `<button class="hoy-antojo" onclick="hoyElige(${i})">${ANTOJOS[i][0]}</button>`;
+  const n = hoyHay(), boton = i => n && !n[i] ? '' : `<button class="hoy-antojo" onclick="hoyElige(${i})">${CORTO[ANTOJOS[i][0]] || ANTOJOS[i][0]}</button>`;
+  el.className = 'h-inicio';
   el.innerHTML = `${recuerdaHTML()}<h1>¿Qué te apetece comer hoy?</h1>
-    <div class="hoy-donde"><button class="hoy-cerca${hoy.ciudad?'':' si'}" aria-pressed="${!hoy.ciudad}" onclick="hoyCerca()">📍 Cerca de mí</button>
-      <select class="${hoy.ciudad?'si':''}" aria-label="Elegir ciudad" onchange="hoy.ciudad=this.value;hoyPregunta()"><option value="">Otra ciudad</option>${hoyCiudades()}</select></div>
-    <p class="cerca-aviso" id="hoy-aviso" hidden></p>
-    <div class="hoy-antojos">${ANTOJOS.slice(0,IGUAL).map((a,i) => boton(i)).join('')}<button class="hoy-antojo hoy-mas" onclick="hoyOtros()">Otros…</button><button class="hoy-antojo hoy-igual" onclick="hoyElige(${IGUAL})">Me da igual</button></div>
-    <button class="hoy-todos" onclick="setView('grid')">Ver todos los sitios</button>`;
+    <button class="h-cerca" onclick="hoyAlLado()">${PIN}Cerca de mí</button>
+    <label class="h-donde">O elige comida <select onchange="hoy.ciudad=this.value;hoyPregunta()"><option value="">cerca de mí</option>${hoyCiudades()}</select></label>
+    <div class="hoy-antojos">${ANTOJOS.slice(0,IGUAL).map((a,i) => boton(i)).join('')}<button class="hoy-antojo" onclick="hoyOtros()">Otros…</button><button class="hoy-antojo" onclick="hoyElige(${IGUAL})">Me da igual</button></div>
+    <button class="h-pie" id="h-pie" hidden></button>`;
+  fondoHoy();
+}
+/* «Cerca de mí»: lo que tienes al lado, por orden de distancia y sin elegir nada más. */
+function hoyAlLado(){ hoy.ciudad = ''; userLoc = null; hoyElige(CERCA); }
+/* La foto de Inicio es la de un sitio bueno de donde estás (o de la ciudad elegida). Cambia cada día. */
+let fondoListo = false, fondoClave = '', fondoSitio = null;
+async function fondoHoy(){
+  if (!fondoListo || !DATA.length) return;
+  const clave = hoy.ciudad || (userLoc ? 'cerca' : 'Madrid'), caja = document.getElementById('hoy-fondo');
+  if (clave !== fondoClave) {
+    fondoClave = clave; if (!cabeFoto()) return;
+    const l = DATA.filter(r => { if (r.dudosa || !r.google_place_id || !COMER(r)) return false; if (clave !== 'cerca') return r.ciudad === clave; const c = parseCoord(r); return c && haversineKm(userLoc, c) <= 8; });
+    l.sort((a,b) => hoyPuntos(b) - hoyPuntos(a));
+    for (const r of l.slice(0,3)) {
+      const f = await fotoViva(r); if (fondoClave !== clave) return; if (!f) continue;
+      const im = new Image(); im.alt = ''; im.onload = () => { if (fondoClave === clave) { caja.replaceChildren(im); fondoSitio = { r, autor:f.autor }; pieFondo(); } }; im.src = f.url.replace('maxWidthPx=800','maxWidthPx=1400');
+      return;
+    }
+  } else pieFondo();
+}
+function pieFondo(){
+  const p = document.getElementById('h-pie'); if (!p || !fondoSitio) return;
+  p.hidden = false; p.textContent = fondoSitio.r.nombre.split(' | ')[0] + (fondoSitio.autor ? ' · Foto: ' + fondoSitio.autor : '');
+  p.onclick = () => { filtered = [fondoSitio.r]; openModal(0); };
 }
 function hoyCiudades(){
   const n = {}; DATA.forEach(r => { if (r.ciudad) { const p = n[r.pais||''] ||= {}; p[r.ciudad] = (p[r.ciudad]||0)+1; } });
@@ -1887,16 +1961,11 @@ function hoyHay(){
   const l = DATA.filter(r => { if (r.dudosa) return false; if (hoy.ciudad) return r.ciudad === hoy.ciudad; const c = parseCoord(r); return c && haversineKm(userLoc, c) <= 15; });
   return l.length ? ANTOJOS.map(a => l.filter(a[1]).length) : null;
 }
-function hoyCerca(){
-  hoy.ciudad = ''; userLoc = null; hoyPregunta();
-  const b = document.querySelector('.hoy-cerca'); b.textContent = '📍 Buscándote…';
-  hoyDonde().then(p => { userLoc = p; if (view === 'hoy' && hoy.antojo === null) { hoyPregunta(); document.querySelector('.hoy-cerca').textContent = '📍 Cerca de mí ✓'; } })
-    .catch(e => { b.textContent = '📍 Cerca de mí'; const a = document.getElementById('hoy-aviso'); if (a) { a.textContent = textoSinSitio(e); a.hidden = false; } });
-}
 function hoyOtros(){
   const n = hoyHay() || ANTOJOS.map(a => DATA.filter(r => !r.dudosa && a[1](r)).length);
+  document.getElementById('hoy').className = 'h-inicio';
   document.getElementById('hoy').innerHTML = `<button class="hoy-atras" onclick="hoyPregunta()">‹ Volver</button><h1>¿Qué más te apetece?</h1><p class="hoy-sub">${hoy.ciudad ? 'Lo que tengo en ' + esc(hoy.ciudad) + '.' : userLoc ? 'Lo que tengo cerca de ti.' : 'Lo que hay en la lista.'}</p>
-    <div class="hoy-antojos">${ANTOJOS.map((a,i) => i > IGUAL && n[i] ? `<button class="hoy-antojo hoy-con" onclick="hoyElige(${i})">${a[0]}<small>${n[i]}</small></button>` : '').join('') || '<p class="hoy-sub">Aquí no tengo nada más.</p>'}</div>`;
+    <div class="hoy-antojos">${ANTOJOS.map((a,i) => i > IGUAL && i !== CERCA && n[i] ? `<button class="hoy-antojo hoy-con" onclick="hoyElige(${i})">${a[0]}<small>${n[i]}</small></button>` : '').join('') || '<p class="hoy-sub">Aquí no tengo nada más.</p>'}</div>`;
   window.scrollTo(0,0);
 }
 function hoyDonde(){
@@ -1907,14 +1976,15 @@ function hoyDonde(){
 async function hoyElige(i){
   hoy.antojo = i; hoy.pagina = 0;
   const el = document.getElementById('hoy');
-  el.innerHTML = '<h1>Buscando cerca de ti…</h1>'; window.scrollTo(0,0);
+  el.className = 'h-inicio'; el.innerHTML = `<h1>Buscando ${hoy.ciudad ? 'en ' + esc(hoy.ciudad) : 'cerca de ti'}…</h1>`; window.scrollTo(0,0);
   if (!hoy.ciudad && !userLoc) { try { userLoc = await hoyDonde(); } catch(e) { userLoc = null; } }
   await datosListos;
   if (hoy.antojo !== i) return;
-  if (!hoy.ciudad && !userLoc) return hoyCiudad('No sé dónde estás.');
+  if (!hoy.ciudad && !userLoc) return hoyCiudad('No me llega tu ubicación.');
   hoyOrdena(); hoyCinco();
 }
 function hoyCiudad(aviso){
+  document.getElementById('hoy').className = 'h-inicio';
   document.getElementById('hoy').innerHTML = `<button class="hoy-atras" onclick="hoyPregunta()">‹ Volver</button>
     <h1>${aviso ? aviso + ' ' : ''}¿En qué ciudad comes?</h1>
     <select class="hoy-ciudad" aria-label="Ciudad" onchange="if(this.value){hoy.ciudad=this.value;hoyElige(hoy.antojo)}"><option value="">Elige ciudad</option>${hoyCiudades()}</select>
@@ -1944,6 +2014,7 @@ function hoyOrdena(){
     return;
   }
   l.forEach(r => { const c = parseCoord(r); r.__dist = c ? haversineKm(userLoc, c) : Infinity; });
+  if (hoy.antojo === CERCA) { hoy.ambito = 'cerca de ti'; hoy.orden = l.filter(r => r.__dist <= 40).sort((a,b) => a.__dist - b.__dist); return; }
   // Se abre el círculo sólo hasta tener para elegir.
   let km = 40; for (const k of [1.5, 3, 6, 15, 40]) if (l.filter(r => r.__dist <= k).length >= 10) { km = k; break; }
   hoy.ambito = 'cerca de ti';
@@ -1952,37 +2023,38 @@ function hoyOrdena(){
 function hoyMotivo(r){
   const g = hoyNum(r.rating_google || r.rating), n = hoyResenas(r), md = r.michelin_distincion || '', s = r.repsol_soles || 0, m = [];
   if (r.nota_publica) { let t = r.nota_publica.trim().replace(/\.$/,''); if (t.length > 110) t = t.slice(0,110).replace(/\s+\S*$/,'') + '…'; m.push('«' + t + '»'); }
-  if (md) m.push(/Michelin/.test(md) ? md : md + ' en la Guía Michelin');
+  if (md && !/michelin/i.test(r.nota_publica||'')) m.push(/Michelin/.test(md) ? md : md + ' en la Guía Michelin');
   if (s) m.push(s + (s > 1 ? ' soles' : ' sol') + ' Repsol');
   if (r.influencer_picks?.length) m.push('Lo recomienda ' + r.influencer_picks[0].influencer);
   if (g && m.length < 2) m.push(g.toFixed(1).replace('.',',') + ' en Google' + (n ? ' con ' + n.toLocaleString('es-ES',{useGrouping:'always'}) + ' reseñas' : ''));
   return esc(m.slice(0,2).join(' · ') || 'Está en la lista de Club Beluga');
 }
+const PASES = 20;
 function hoyCinco(){
-  const el = document.getElementById('hoy'), a = ANTOJOS[hoy.antojo][0], ini = hoy.pagina*5, l = hoy.orden.slice(ini, ini+5);
-  const que = hoy.antojo === IGUAL ? 'Para comer' : a;
-  const atras = `<button class="hoy-atras" onclick="hoyPregunta()">‹ Otra cosa</button>`;
+  const el = document.getElementById('hoy'), a = ANTOJOS[hoy.antojo][0], ini = hoy.pagina*PASES, l = hoy.orden.slice(ini, ini+PASES), todos = hoy.antojo === IGUAL || hoy.antojo === CERCA;
+  const titulo = hoy.antojo === CERCA && !hoy.ciudad ? 'Cerca de ti' : `${todos ? 'Para comer' : a}, ${hoy.ambito}`;
   if (!l.length) {
-    el.innerHTML = `${atras}<h1>No tengo ${a.toLowerCase()} ${esc(hoy.ambito)}</h1><p class="hoy-sub">Prueba con otra cosa o cambia de ciudad.</p>
-      <button class="hoy-otros" onclick="hoyElige(${IGUAL})">Lo mejor ${esc(hoy.ambito)}</button><button class="hoy-todos" onclick="hoyCiudad('')">Cambiar de ciudad</button>`;
+    el.className = 'h-inicio';
+    el.innerHTML = `<button class="hoy-atras" onclick="hoyPregunta()">‹ Volver</button><h1>No tengo ${todos ? 'sitios' : a.toLowerCase()} ${esc(hoy.ambito)}</h1><p class="hoy-sub">Prueba con otra cosa o cambia de ciudad.</p>
+      ${todos ? '' : `<button class="b-fuerte" onclick="hoyElige(${IGUAL})">Lo mejor ${esc(hoy.ambito)}</button>`}<button class="b-suave" onclick="hoyCiudad('')">Cambiar de ciudad</button>`;
     return;
   }
   filtered = l;            // la ficha se abre por posición en «filtered»
-  el.innerHTML = `${atras}<h1>${que}, ${esc(hoy.ambito)}</h1>
-    <ul class="hoy-lista">${l.map((r,i) => `<li class="hoy-sitio" tabindex="0" role="button" onclick="openModal(${i})" onkeydown="if(event.key==='Enter')openModal(${i})">
-      <div class="hoy-foto" style="background:${coverGradient(r)}"><span aria-hidden="true">${coverEmoji(r)}</span></div>
-      <div class="hoy-texto"><div class="hoy-nombre">${esc(r.nombre.split(" | ")[0])}</div>
-        <div class="hoy-datos">${[isFinite(r.__dist) && r.__dist != null ? 'A ' + fmtDist(r.__dist).replace('.',',') : '', r.precio_std || r.precio, r.cocina_std].filter(Boolean).map(esc).join(' · ')}</div>
-        <div class="hoy-motivo">${hoyMotivo(r)}</div></div></li>`).join('')}</ul>
-    ${hoy.orden.length > ini+5 ? '<button class="hoy-otros" onclick="hoy.pagina++;hoyCinco();window.scrollTo(0,0)">Otros cinco</button>' : ''}
-    <button class="hoy-todos" onclick="hoyCiudad('')">Cambiar de ciudad</button>
-    <button class="hoy-todos" style="margin-top:0" onclick="setView('grid')">Ver todos los sitios</button>
-    <div class="hoy-credito" id="hoy-credito"></div>`;
-  l.forEach((r,i) => fotoViva(r).then(f => {
-    const caja = el.querySelectorAll('.hoy-foto')[i]; if (!f || !caja || filtered !== l) return;
-    const im = new Image(); im.alt = ''; im.onload = () => caja.appendChild(im); im.src = f.url;
-    if (f.autor) { const c = document.getElementById('hoy-credito'); c.textContent += (c.textContent ? ', ' : 'Fotos de Google: ') + f.autor; }
-  }));
+  const quedan = hoy.orden.length - ini - l.length;
+  el.className = 'h-lista';
+  el.innerHTML = `<div class="h-barra"><button onclick="hoyPregunta()">‹ ${esc(titulo)}</button><span id="h-cuenta"></span></div>
+    <ul class="h-pases" id="h-pases" tabindex="0" aria-label="${esc(titulo)}">${l.map((r,i) => `<li class="h-pase"><div class="h-foto"></div><div class="h-texto"><h2>${esc(r.nombre.split(' | ')[0])}</h2>
+      <p>${[comaDist(r.__dist) && 'A ' + comaDist(r.__dist), r.precio_std || r.precio, r.cocina_std || r.categoria_std].filter(Boolean).map(x => esc(x)).join(' · ')}<br>${hoyMotivo(r)}</p>
+      <div class="h-acciones">${CAFES.includes(r.cocina_std) ? `<a class="b-fuerte" href="${comoLlegar(r)}" target="_blank" rel="noopener">Cómo llegar</a>` : `<button class="b-fuerte" onclick="fichaAbierta=filtered[${i}];reservar()">Reservar</button>`}<button class="b-suave" onclick="openModal(${i})">Ver ficha</button>${corazon(r)}</div>
+      <p class="h-cred"><span class="h-autor"></span>${i === 0 && l.length > 1 ? '<span>Desliza para ver más</span>' : ''}</p></div></li>`).join('')}
+      <li class="h-pase h-fin"><div class="h-texto"><h2>${quedan > 0 ? 'Hay ' + quedan + ' más' : 'Eso es todo'}</h2><div class="h-acciones">${quedan > 0 ? '<button class="b-fuerte" onclick="hoy.pagina++;hoyCinco()">Seguir</button>' : ''}<button class="b-suave" onclick="hoyPregunta()">Otra cosa</button></div></div></li></ul>`;
+  const lista = document.getElementById('h-pases'), pases = [...lista.children], pedidas = new Set();
+  const pide = i => {
+    const r = l[i]; if (!r || pedidas.has(i) || !cabeFoto()) return; pedidas.add(i);
+    fotoViva(r).then(f => { const caja = pases[i].querySelector('.h-foto'); if (!f || !caja.isConnected) return; const im = new Image(); im.alt = ''; im.onload = () => caja.appendChild(im); im.src = f.url.replace('maxWidthPx=800','maxWidthPx=1200'); if (f.autor) pases[i].querySelector('.h-autor').textContent = 'Foto: ' + f.autor; });
+  };
+  const mira = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const i = pases.indexOf(e.target); document.getElementById('h-cuenta').textContent = i < l.length ? (ini + i + 1) + ' de ' + hoy.orden.length : ''; pide(i); pide(i+1); }), { root:lista, threshold:.6 });
+  pases.forEach(p => mira.observe(p)); lista.focus({ preventScroll:true });
 }
 /* Las fotos guardadas caducan a los meses: se pide la de hoy al enseñar el sitio. */
 const FOTO_CLAVE = 'AIzaSyDe6Af3vYLSDzoFQhbSvRMMY_4-Z6sNt3Y', fotosVivas = {};
@@ -2048,7 +2120,7 @@ function valora(k){
   hoja(`<h2 tabindex="-1">¿Qué tal en ${esc(v.nombre)}?</h2>
     ${estrellasHTML(v.nota, 'ponNota')}
     <textarea id="val-texto" rows="3" aria-label="Tu opinión" placeholder="Qué pediste, si volverías…" oninput="visitas[valK].texto=this.value">${esc(v.texto)}</textarea>
-    ${puedeDictar ? `<button class="b-suave b-dictar" id="val-dictar" onclick="dictar()">🎙️ Dictar</button>` : ''}
+    ${puedeDictar ? `<button class="b-suave b-dictar" id="val-dictar" onclick="dictar()">${MICRO}Dictar</button>` : ''}
     <p class="pista" id="val-pista">${puedeDictar ? 'Di, por ejemplo: «un cuatro, muy buena la carbonara».' : 'Para dictar, toca el micrófono de tu teclado.'}</p>
     <button class="b-fuerte" onclick="cierraHoja()">Listo</button>
     <button class="b-texto" onclick="noHeIdo()">No he ido</button>`,
@@ -2079,7 +2151,7 @@ function dictar(){
     if (!visitas[k].nota) { const n = notaHablada(t); if (n) ponNota(n); }
   };
   oyente.onerror = e => { if (e.error !== 'aborted') p.textContent = e.error === 'not-allowed' ? 'El navegador no tiene permiso para el micrófono. Usa el del teclado.' : 'No te he oído. Prueba otra vez o usa el micrófono del teclado.'; };
-  oyente.onend = () => { oyente = null; b.textContent = '🎙️ Dictar'; b.classList.remove('oyendo'); guardaVisitas(); };
+  oyente.onend = () => { oyente = null; b.innerHTML = MICRO + 'Dictar'; b.classList.remove('oyendo'); guardaVisitas(); };
   try { oyente.start(); b.textContent = 'Te escucho… toca para parar'; b.classList.add('oyendo'); } catch(e) { oyente = null; }
 }
 /* Recordatorio en Inicio: el último sitio sin nota, y se puntúa ahí mismo. */
@@ -2186,7 +2258,9 @@ hoyPregunta(); document.body.classList.add('en-hoy');
 datosListos.then(async () => {
   if (view === 'hoy' && hoy.antojo === null) hoyPregunta();
   // Si ya diste permiso, se sabe dónde estás sin preguntar y se enseña sólo lo que hay cerca.
-  try { if ((await navigator.permissions.query({ name:'geolocation' })).state === 'granted' && !hoy.ciudad && !userLoc) { userLoc = await hoyDonde(); if (view === 'hoy' && hoy.antojo === null && !document.querySelector('.hoy-atras')) hoyPregunta(); } } catch(e) {}
+  try { if ((await navigator.permissions.query({ name:'geolocation' })).state === 'granted' && !hoy.ciudad && !userLoc) { const p = await Promise.race([hoyDonde(), new Promise(ok => setTimeout(ok, 3000))]); if (p && !userLoc) userLoc = p; } } catch(e) {}
+  fondoListo = true;
+  if (view === 'hoy' && hoy.antojo === null && !document.querySelector('.hoy-atras')) hoyPregunta(); else fondoHoy();
 });
 </script>
 
