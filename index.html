@@ -499,6 +499,34 @@
     .chef-fab{bottom:calc(74px + env(safe-area-inset-bottom,0px));right:14px;}
     .chef-panel{right:8px;left:8px;width:auto;max-width:none;top:64px;bottom:calc(70px + env(safe-area-inset-bottom,0px));height:auto;max-height:none;}
   }
+  /* ── Portada: «¿Qué te apetece comer hoy?» ── */
+  body.en-hoy { background:#faf8f3; }
+  body.en-hoy .chef-fab, body.en-hoy #total-count { display:none; }
+  #hoy { max-width:560px; margin:0 auto; padding:34px 20px 28px; }
+  #hoy h1 { font-family:Georgia,'Times New Roman',serif; font-weight:700; font-size:31px; line-height:1.16; color:#14211f; letter-spacing:-.3px; text-wrap:balance; }
+  #hoy .hoy-sub { margin:10px 0 24px; font-size:15px; color:#6b665c; line-height:1.45; }
+  #hoy button, #hoy select { font:inherit; }
+  .hoy-antojos { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .hoy-antojo { min-height:54px; padding:0 14px; text-align:left; background:#fff; border:1px solid #e6e0d3; border-radius:14px; font-size:15.5px !important; font-weight:600 !important; color:#23312f; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .hoy-antojo:active { background:#f1ecdf; }
+  .hoy-igual { grid-column:1/-1; text-align:center; background:#0a5f5f; border-color:#0a5f5f; color:#fff; }
+  .hoy-igual:active { background:#084d4d; }
+  .hoy-todos { display:block; width:100%; margin-top:22px; padding:14px; background:none; border:none; color:#0a5f5f; font-size:15px !important; font-weight:600 !important; cursor:pointer; text-decoration:underline; text-underline-offset:4px; }
+  .hoy-atras { background:none; border:none; padding:10px 14px 10px 0; color:#0a5f5f; font-size:15px !important; font-weight:600 !important; cursor:pointer; }
+  #hoy .hoy-lista { list-style:none; display:grid; gap:16px; margin-top:20px; }
+  .hoy-sitio { background:#fff; border:1px solid #e9e4d8; border-radius:16px; overflow:hidden; cursor:pointer; }
+  .hoy-sitio:focus-visible, #hoy button:focus-visible { outline:3px solid #b8973a; outline-offset:2px; }
+  .hoy-foto { height:168px; display:flex; align-items:center; justify-content:center; font-size:46px; position:relative; }
+  .hoy-foto img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .hoy-texto { padding:14px 16px 16px; }
+  .hoy-nombre { font-size:18px; font-weight:700; color:#14211f; line-height:1.25; }
+  .hoy-datos { margin-top:3px; font-size:14px; color:#6b665c; }
+  .hoy-motivo { margin-top:9px; font-size:15px; line-height:1.4; color:#23312f; }
+  .hoy-otros { width:100%; margin-top:18px; min-height:52px; background:#0a5f5f; color:#fff; border:none; border-radius:14px; font-size:16px !important; font-weight:600 !important; cursor:pointer; }
+  .hoy-ciudad { width:100%; padding:14px; font-size:16px !important; border:1px solid #d9d2c2; border-radius:14px; background:#fff; color:#23312f; margin-top:12px; }
+  .hoy-credito { margin-top:14px; font-size:12px; color:#8a8478; text-align:center; }
+  .modal-close { float:none; display:block; margin:12px 14px -42px auto; }
+  @media (max-width:680px){ .filters-row.primary > .near-btn.big { flex:1.3 1 0; padding:9px 4px; font-size:13px; } }
 </style>
 <style id="hide-resv">#vbtn-agenda,.bn-reservas{display:none !important}</style></head>
 <body>
@@ -524,7 +552,8 @@
   </div>
   <div style="display:flex;align-items:center;gap:8px">
     <div class="view-nav">
-      <button class="view-btn active" id="vbtn-grid" onclick="setView('grid')">🍽️ Inicio</button>
+      <button class="view-btn active" id="vbtn-hoy" onclick="setView('hoy')">Inicio</button>
+      <button class="view-btn" id="vbtn-grid" onclick="setView('grid')">Ver todos</button>
       <button class="view-btn" id="vbtn-favoritos" onclick="setView('favoritos')">❤️ Mis Favoritos</button>
       <button class="view-btn" id="vbtn-agenda" onclick="setView('agenda')">📅 Mis Reservas</button>
     </div>
@@ -532,7 +561,8 @@
   </div>
 </header>
 
-<div class="filters">
+<main id="hoy"></main>
+<div class="filters" style="display:none">
   <!-- Fila 1: búsqueda + filtros principales -->
   <div class="search-wrap">
     <input type="search" id="search" placeholder="Nombre, ciudad, cocina, precio, categoría...">
@@ -584,17 +614,16 @@
   </div>
 </div>
 
-<div class="grid" id="grid"></div>
+<div class="grid" id="grid" style="display:none"></div>
 <div class="agenda-wrap" id="agenda" style="display:none"></div>
 <div class="agenda-wrap" id="viaje" style="display:none"></div>
 
 <div class="sheet-backdrop" onclick="toggleAdvFilters()"></div>
 <nav class="bottomnav">
-  <button id="bn-grid" class="bn active" onclick="setView('grid')"><span class="bn-ic">🍽️</span>Inicio</button>
-  <button id="bn-near" class="bn" onclick="toggleNearMe()"><span class="bn-ic">📍</span>Cerca</button>
+  <button id="bn-hoy" class="bn active" onclick="setView('hoy')"><span class="bn-ic">🍽️</span>Inicio</button>
+  <button id="bn-grid" class="bn" onclick="setView('grid')"><span class="bn-ic">📖</span>Ver todos</button>
   <button id="bn-fav" class="bn" onclick="setView('favoritos')"><span class="bn-ic">❤️</span>Favoritos</button>
   <button id="bn-agenda" class="bn bn-reservas" onclick="setView('agenda')"><span class="bn-ic">📅</span>Reservas</button>
-  <button id="bn-filtros" class="bn" onclick="toggleAdvFilters()"><span class="bn-ic">⚙️</span>Filtros</button>
 </nav>
 
 <button class="chef-fab" id="chef-fab" onclick="toggleChef()" title="Chef conserje" aria-label="Chef conserje">🧑‍🍳</button>
@@ -628,7 +657,7 @@
 
 <script>
 let DATA = [];
-let RESERVAS = []; let RESV_ENC = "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";
+let RESERVAS = []; let RESV_ENC = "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";
 // Placeholder de portada cuando no hay foto: emoji de cocina + degradado estable por nombre.
 function coverEmoji(r){
   const s = ((r.subcategoria||'')+' '+(r.cocina_std||'')+' '+(r.categoria_std||'')+' '+(r.especialidad||'')).toLowerCase();
@@ -668,7 +697,7 @@ function toggleAdvFilters(){
 function syncBottomNav(){
   const nav=document.querySelector('.bottomnav'); if(!nav) return;
   nav.querySelectorAll('.bn').forEach(b=>b.classList.remove('active'));
-  const vid={grid:'bn-grid',favoritos:'bn-fav',agenda:'bn-agenda'}[view];
+  const vid={hoy:'bn-hoy',grid:'bn-grid',favoritos:'bn-fav',agenda:'bn-agenda'}[view];
   if(vid){ const e=document.getElementById(vid); if(e) e.classList.add('active'); }
   if(typeof nearMe!=='undefined' && nearMe){ const n=document.getElementById('bn-near'); if(n) n.classList.add('active'); }
   const advEl=document.getElementById('adv-filters'), fb=document.getElementById('bn-filtros');
@@ -684,7 +713,7 @@ function toggleNearMe() {
     err => { btn.textContent = '📍 Cerca de mí'; alert('No pude obtener tu ubicación: ' + err.message); }
   );
 }
-let view = 'grid';
+let view = 'hoy';
 let favoritos = new Set(JSON.parse(localStorage.getItem('cb_favoritos') || '[]'));
 let state = { q: '', pais: '', ciudad: '', ccaa: '', zona: '', barrio_sub: '', categoria: '', cocina: '', subcategoria: '', subtipo: '', precio: '', rating: 0, lista: '', guia: '', influencer: '' };
 
@@ -779,13 +808,17 @@ function t(k) { return TRANS[lang][k] || k; }
 /* ── VISTA ─────────────────────────────────────────────────── */
 function setView(v) {
   view = v;
+  document.getElementById('hoy').style.display = v === 'hoy' ? '' : 'none';
+  document.body.classList.toggle('en-hoy', v === 'hoy');
+  if (v === 'hoy') hoyPregunta();
+  window.scrollTo(0, 0);
   // "Inicio" vuelve de verdad: apaga el modo "Cerca de mí"
   if (v === 'grid' && typeof nearMe !== 'undefined' && nearMe) {
     nearMe = false; userLoc = null;
     const nb = document.getElementById('near-btn'); if (nb){ nb.classList.remove('active'); nb.textContent = '📍 Cerca de mí'; }
     const bnn = document.getElementById('bn-near'); if (bnn) bnn.classList.remove('active');
   }
-  ['grid','favoritos','agenda','viaje'].forEach(id => {
+  ['hoy','grid','favoritos','agenda','viaje'].forEach(id => {
     const b = document.getElementById('vbtn-' + id);
     if (b) b.classList.toggle('active', id === v);
   });
@@ -800,7 +833,7 @@ function setView(v) {
   viajeEl.style.display   = v === 'viaje'  ? '' : 'none';
   if (isGallery) render();
   else if (v === 'viaje') renderViaje();
-  else renderAgenda();
+  else if (v === 'agenda') renderAgenda();
   syncBottomNav();
 }
 
@@ -1044,7 +1077,7 @@ const _MLOGO = `<svg width="14" height="14" viewBox="0 -150 916 1000" style="ver
 const _RLOGO = `<svg width="15" height="12" viewBox="0 0 130 100" style="vertical-align:middle;margin-right:2px"><path d="m27.587 54.693c0.15098-1.535 0.37746-3.07 0.7046-4.6554v-0.0503c-0.05033 0-0.10066 0-0.12582 0.0252-2.3151 0.22648-5.9639 0.50328-8.6816 0.85558-4.7308 0.6291-9.0339 1.2582-9.3862 1.686-0.9814 1.1576 5.5109 2.0131 15.375 2.139h2.1138z" fill="#041E42"/><path d="m77.286 9.599c-15.577 0-30.952 8.8074-40.439 21.717 0 0-22.094 1.5853-23.252 3.5481-3.4726 6.6685-3.5733 17.866-3.5733 17.866v-0.0252c0.02516-0.0503 0.05033-0.10066 0.07549-0.15099 0.3523-0.42779 4.6554-1.0569 9.3862-1.686 2.6926-0.3523 6.3665-0.6291 8.6816-0.85558 0.05033 0 0.07549 0 0.12582-0.0252 7.675-0.75492 22.321-1.8118 30.675-2.0383 20.509-0.55361 38.199-0.40262 50.479 0.15099 3.5733-21.44-10.468-38.501-32.16-38.501z" fill="#041E42"/><path d="m109.47 48.1c-12.255-0.55361-29.945-0.72976-50.479-0.15099-8.3796 0.22648-23.025 1.2834-30.7 2.0383-0.15098 0.85558-0.42779 2.2648-0.65427 4.1018v0.10066c-0.07549 0.6291-0.12582 1.2582-0.17615 1.8873v0.12582c-0.02516 0.60394-0.05033 1.2079-0.05033 1.8118 0 0.37746 0 0.75492 0.02516 1.1324 0 0.32713 0 0.6291 0.02516 0.93107 0.02516 0.65427 0.07549 1.3337 0.12582 1.988 0.02516 0.17615 0.05033 0.37747 0.07549 0.55361 0.05033 0.50329 0.12582 1.0066 0.20131 1.5098 0.02516 0.20131 0.07549 0.40262 0.10066 0.60394 0.07549 0.47811 0.17615 0.95623 0.2768 1.4344 0.05033 0.20131 0.07549 0.37746 0.12582 0.55361 0.12582 0.47812 0.25164 0.9814 0.37746 1.4595 0.02516 0.0755 0.05033 0.15098 0.07549 0.25164 7.7254-0.75493 17.212-1.4847 28.41-1.9376 0.12582 0 4.907-0.17615 4.9573-0.17615 10.368-0.32713 33.72-0.15098 40.036-0.0755 1.0066 0 1.6357 0.0252 1.6357 0.0252 5.3096 0.0755 7.4737 0.12582 12.985 0.42779 2.5416 0.12582 6.7691 0.30196 6.9956 0.85557v0.0252c0 0.0252 0 0.0252-0.0252 0.0503 3.4978-6.4672 3.5481-17.162 3.5481-17.162 0.20132-0.93107-6.4672-1.837-17.892-2.3654" fill="#041E42"/><path d="m103.53 30.234h4.6302c-4.3031-12.33-15.728-20.66-30.851-20.66-15.577 0-30.952 8.8326-40.439 21.717 6.8195-0.6291 15.728-1.1576 24.459-1.3085 1.7112-0.0252 4.9825-0.72976 6.8195-3.4475 3.4223-5.0832 6.7943-10.217 11.575-11.928 0.07549-0.0252 0.17615-0.0755 0.25164-0.10065 7.2976-2.7429 16.91 4.0262 23.554 15.728z" fill="#041E42"/><path d="m102.22 66.269c-6.3162-0.0503-29.643-0.25164-40.036 0.0755-0.05033 0-4.8063 0.17615-4.9573 0.17615-11.198 0.45295-20.685 1.1575-28.41 1.9376 3.9256 13.035 15.627 21.968 31.279 21.968 16.533 0 32.864-9.9398 42.125-24.158z" fill="#041E42"/><path d="m102.22 66.269c-9.2855 14.218-25.592 24.158-42.125 24.158-7.4486 0-13.991-2.0131-19.251-5.5361-5.7877-3.8753-9.9901-9.5875-12.054-16.432 7.7254-0.75492 17.212-1.4847 28.41-1.9376 0.15098 0 4.9322-0.17615 4.9573-0.17615 10.418-0.32713 33.77-0.15099 40.061-0.0755z" fill="#041E42"/><path d="m102.22 66.269c-1.5602-0.0252-4.1772-0.0252-7.3982-0.0503-7.4486-0.0503-18.294-0.0755-26.02 0-1.7112 1.384-3.6488 3.4475-4.5547 5.3096-6.0142 10.166-8.1028 20.131-26.699 4.9322 0 0-2.9694-0.27681-4.9825 0.10066 2.0383 3.1203 4.6554 5.7877 7.7254 7.9518 0.22648 0.15098 0.42779 0.2768 0.57877 0.37746 0.3523 0.22647 0.67943 0.45295 1.0317 0.67943 5.058 3.0952 11.223 4.8567 18.194 4.8567 16.533 0 32.864-9.9398 42.125-24.158z" fill="#041E42"/><path d="m123.86 67.552c-0.22648-0.55361-4.454-0.70459-6.9956-0.85557-5.5361-0.30197-7.7002-0.3523-12.985-0.42779 0 0-0.6291 0-1.6357-0.0252h-0.0252 0.0252c-0.93107 1.4092-1.9125 2.768-2.9694 4.1018 14.595-0.42779 24.183-1.4595 24.585-2.7932v0z" fill="#041E42"/></svg>`;
 
 // ── DATA INJECTION POINT ──
-bootstrap();
+window.addEventListener('DOMContentLoaded', bootstrap);
 
 async function bootstrap(){
   // Si los datos vienen embebidos (versión local/privada) → arranca directo.
@@ -1053,7 +1086,7 @@ async function bootstrap(){
   const grid=document.getElementById('grid');
   if(grid) grid.innerHTML='<div class="empty"><div>🍴</div>Cargando restaurantes…</div>';
   try{
-    const r=await fetch('data.json',{cache:'no-cache'});
+    const r=await fetch('data.json?v=19',{cache:'no-cache'});
     DATA = await r.json();
     init();
   }catch(e){
@@ -1130,7 +1163,8 @@ function init() {
   document.getElementById('overlay').addEventListener('click', e => { if (e.target.id === 'overlay') closeModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-  render();
+  if (view !== 'hoy') render();
+  avisaDatos();
 }
 
 function populate(id, items) {
@@ -1687,6 +1721,140 @@ async function chefSend(){
   }
   chefBusy=false; chefRender();
 }
+</script>
+<script>
+/* ── Portada: una pregunta, cinco sitios cerca y el motivo. El resto, en «Ver todos». ── */
+const esEspecial = r => r.cocina_std === 'Alta Cocina' || /Estrella/.test(r.michelin_distincion||'') || (r.repsol_soles||0) >= 2;
+const ANTOJOS = [
+  ['Español y tapas',  r => ['Español','Tapas'].includes(r.cocina_std)],
+  ['Italiano',         r => r.cocina_std === 'Italiano'],
+  ['Japonés',          r => r.cocina_std === 'Japonés'],
+  ['Asiático',         r => ['Asiático','Chino','Coreano','Tailandés','Vietnamita','Indio'].includes(r.cocina_std)],
+  ['Mexicano',         r => ['Mexicano','Latinoamericano','Peruano'].includes(r.cocina_std)],
+  ['Carne',            r => ['Carnes & Grill','Hamburguesas','Carnes','Barbacoa'].includes(r.cocina_std)],
+  ['Algo especial',    esEspecial],
+  ['Café o brunch',    r => ['Café','Bakery','Panadería','Brunch & Bakery'].includes(r.cocina_std)],
+  ['Me da igual',      r => ['Restaurante','Bar'].includes(r.categoria_std) && !esEspecial(r) && !['Café','Bakery','Panadería','Brunch & Bakery','Vinos & Cócteles'].includes(r.cocina_std)],
+];
+let hoy = { antojo:null, ciudad:'', orden:[], pagina:0, ambito:'' };
+let datosListos, avisaDatos; datosListos = new Promise(ok => avisaDatos = ok);
+
+function hoyPregunta(){
+  const el = document.getElementById('hoy');
+  hoy = { antojo:null, ciudad:hoy.ciudad, orden:[], pagina:0, ambito:'' };
+  el.innerHTML = `<h1>¿Qué te apetece comer hoy?</h1>
+    <p class="hoy-sub">Elige y te propongo cinco sitios cerca de ti.</p>
+    <div class="hoy-antojos">${ANTOJOS.map((a,i) => `<button class="hoy-antojo${i===ANTOJOS.length-1?' hoy-igual':''}" onclick="hoyElige(${i})">${a[0]}</button>`).join('')}</div>
+    <button class="hoy-todos" onclick="setView('grid')">Ver todos los sitios</button>`;
+}
+function hoyDonde(){
+  return new Promise((ok, no) => navigator.geolocation
+    ? navigator.geolocation.getCurrentPosition(p => ok({lat:p.coords.latitude, lng:p.coords.longitude}), no, {timeout:9000, maximumAge:300000})
+    : no());
+}
+async function hoyElige(i){
+  hoy.antojo = i; hoy.pagina = 0;
+  const el = document.getElementById('hoy');
+  el.innerHTML = '<h1>Buscando cerca de ti…</h1>'; window.scrollTo(0,0);
+  if (!hoy.ciudad && !userLoc) { try { userLoc = await hoyDonde(); } catch(e) { userLoc = null; } }
+  await datosListos;
+  if (hoy.antojo !== i) return;
+  if (!hoy.ciudad && !userLoc) return hoyCiudad('No sé dónde estás.');
+  hoyOrdena(); hoyCinco();
+}
+function hoyCiudad(aviso){
+  const n = {}; DATA.forEach(r => { if (r.ciudad) n[r.ciudad] = (n[r.ciudad]||0)+1; });
+  const c = Object.keys(n).filter(k => n[k] >= 5).sort((a,b) => a.localeCompare(b,'es'));
+  document.getElementById('hoy').innerHTML = `<button class="hoy-atras" onclick="hoyPregunta()">‹ Volver</button>
+    <h1>${aviso ? aviso + ' ' : ''}¿En qué ciudad comes?</h1>
+    <select class="hoy-ciudad" aria-label="Ciudad" onchange="if(this.value){hoy.ciudad=this.value;hoyElige(hoy.antojo)}"><option value="">Elige ciudad</option>${c.map(x => `<option>${esc(x)}</option>`).join('')}</select>
+    ${userLoc || !aviso ? `<button class="hoy-todos" onclick="hoy.ciudad='';hoyElige(hoy.antojo)">Usar mi ubicación</button>` : ''}`;
+}
+const hoyNum = v => parseFloat(String(v||'').replace(',','.')) || 0;
+const hoyResenas = r => parseInt(String(r.num_reviews || r.reviews || '').replace(/\D/g,'')) || 0;
+function hoyPuntos(r){
+  // Nota de Google corregida: un 5,0 con 6 reseñas no gana a un 4,6 con 900.
+  const n = hoyResenas(r), g = hoyNum(r.rating_google || r.rating) || 4, md = r.michelin_distincion || '';
+  let p = ((n*g + 150*4.2) / (n + 150) - 4) * 2;
+  if (r.nota_publica) p += .5;
+  if (md) p += /Estrella/.test(md) ? .5 : .3;
+  if (r.repsol_soles) p += .3;
+  if (r.influencer_picks?.length) p += .3;
+  // Un poco de variedad que cambia cada día y no dentro del mismo día.
+  let h = 0; for (const c of r.nombre + new Date().toDateString()) h = (h*31 + c.charCodeAt(0)) >>> 0;
+  return p + (h % 100) / 400;
+}
+function hoyOrdena(){
+  const vale = ANTOJOS[hoy.antojo][1];
+  let l = DATA.filter(r => vale(r) && !r.dudosa);
+  if (hoy.ciudad) {
+    l = l.filter(r => r.ciudad === hoy.ciudad); l.forEach(r => r.__dist = null);
+    hoy.ambito = 'en ' + hoy.ciudad;
+    hoy.orden = l.sort((a,b) => hoyPuntos(b) - hoyPuntos(a));
+    return;
+  }
+  l.forEach(r => { const c = parseCoord(r); r.__dist = c ? haversineKm(userLoc, c) : Infinity; });
+  // Se abre el círculo sólo hasta tener para elegir.
+  let km = 40; for (const k of [1.5, 3, 6, 15, 40]) if (l.filter(r => r.__dist <= k).length >= 10) { km = k; break; }
+  hoy.ambito = 'cerca de ti';
+  hoy.orden = l.filter(r => r.__dist <= km).sort((a,b) => (hoyPuntos(b) - b.__dist/km) - (hoyPuntos(a) - a.__dist/km));
+}
+function hoyMotivo(r){
+  const g = hoyNum(r.rating_google || r.rating), n = hoyResenas(r), md = r.michelin_distincion || '', s = r.repsol_soles || 0, m = [];
+  if (r.nota_publica) { let t = r.nota_publica.trim().replace(/\.$/,''); if (t.length > 110) t = t.slice(0,110).replace(/\s+\S*$/,'') + '…'; m.push('«' + t + '»'); }
+  if (md) m.push(/Michelin/.test(md) ? md : md + ' en la Guía Michelin');
+  if (s) m.push(s + (s > 1 ? ' soles' : ' sol') + ' Repsol');
+  if (r.influencer_picks?.length) m.push('Lo recomienda ' + r.influencer_picks[0].influencer);
+  if (g && m.length < 2) m.push(g.toFixed(1).replace('.',',') + ' en Google' + (n ? ' con ' + n.toLocaleString('es-ES',{useGrouping:'always'}) + ' reseñas' : ''));
+  return esc(m.slice(0,2).join(' · ') || 'Está en la lista de Club Beluga');
+}
+function hoyCinco(){
+  const el = document.getElementById('hoy'), a = ANTOJOS[hoy.antojo][0], ini = hoy.pagina*5, l = hoy.orden.slice(ini, ini+5);
+  const que = hoy.antojo === ANTOJOS.length-1 ? 'Para comer' : a;
+  const atras = `<button class="hoy-atras" onclick="hoyPregunta()">‹ Otra cosa</button>`;
+  if (!l.length) {
+    el.innerHTML = `${atras}<h1>No tengo ${a.toLowerCase()} ${esc(hoy.ambito)}</h1><p class="hoy-sub">Prueba con otra cosa o cambia de ciudad.</p>
+      <button class="hoy-otros" onclick="hoyElige(${ANTOJOS.length-1})">Lo mejor ${esc(hoy.ambito)}</button><button class="hoy-todos" onclick="hoyCiudad('')">Cambiar de ciudad</button>`;
+    return;
+  }
+  filtered = l;            // la ficha se abre por posición en «filtered»
+  el.innerHTML = `${atras}<h1>${que}, ${esc(hoy.ambito)}</h1>
+    <ul class="hoy-lista">${l.map((r,i) => `<li class="hoy-sitio" tabindex="0" role="button" onclick="openModal(${i})" onkeydown="if(event.key==='Enter')openModal(${i})">
+      <div class="hoy-foto" style="background:${coverGradient(r)}"><span aria-hidden="true">${coverEmoji(r)}</span></div>
+      <div class="hoy-texto"><div class="hoy-nombre">${esc(r.nombre.split(" | ")[0])}</div>
+        <div class="hoy-datos">${[isFinite(r.__dist) && r.__dist != null ? 'A ' + fmtDist(r.__dist).replace('.',',') : '', r.precio_std || r.precio, r.cocina_std].filter(Boolean).map(esc).join(' · ')}</div>
+        <div class="hoy-motivo">${hoyMotivo(r)}</div></div></li>`).join('')}</ul>
+    ${hoy.orden.length > ini+5 ? '<button class="hoy-otros" onclick="hoy.pagina++;hoyCinco();window.scrollTo(0,0)">Otros cinco</button>' : ''}
+    <button class="hoy-todos" onclick="hoyCiudad('')">Cambiar de ciudad</button>
+    <button class="hoy-todos" style="margin-top:0" onclick="setView('grid')">Ver todos los sitios</button>
+    <div class="hoy-credito" id="hoy-credito"></div>`;
+  l.forEach((r,i) => fotoViva(r).then(f => {
+    const caja = el.querySelectorAll('.hoy-foto')[i]; if (!f || !caja || filtered !== l) return;
+    const im = new Image(); im.alt = ''; im.onload = () => caja.appendChild(im); im.src = f.url;
+    if (f.autor) { const c = document.getElementById('hoy-credito'); c.textContent += (c.textContent ? ', ' : 'Fotos de Google: ') + f.autor; }
+  }));
+}
+/* Las fotos guardadas caducan a los meses: se pide la de hoy al enseñar el sitio. */
+const FOTO_CLAVE = 'AIzaSyDe6Af3vYLSDzoFQhbSvRMMY_4-Z6sNt3Y', fotosVivas = {};
+function fotoViva(r){
+  const id = r.google_place_id; if (!id) return Promise.resolve(null);
+  return fotosVivas[id] ||= fetch('https://places.googleapis.com/v1/places/' + id + '?fields=photos&key=' + FOTO_CLAVE)
+    .then(x => x.ok ? x.json() : null)
+    .then(d => { const p = d?.photos?.[0]; return p ? { url:'https://places.googleapis.com/v1/' + p.name + '/media?maxWidthPx=800&key=' + FOTO_CLAVE, autor:p.authorAttributions?.[0]?.displayName || '' } : null; })
+    .catch(() => null);
+}
+/* En la ficha, la foto viva sustituye a las guardadas. */
+const _openModal = openModal;
+openModal = function(i){
+  const r = filtered[i]; _openModal(i);
+  fotoViva(r).then(f => {
+    const c = document.querySelector('#modal-content .modal-photos, #modal-content .modal-no-photo');
+    if (!f || !c || document.querySelector('#modal-content .modal-name')?.textContent !== r.nombre) return;
+    const im = new Image(); im.alt = ''; im.style.cssText = 'flex:1 0 100%;width:100%;min-width:100%';
+    im.onload = () => { c.className = 'modal-photos'; c.replaceChildren(im); }; im.src = f.url;
+  });
+};
+hoyPregunta(); document.body.classList.add('en-hoy');
 </script>
 
 <script>
